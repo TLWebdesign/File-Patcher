@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<extension type="file" version="5.4.2" method="upgrade">
+<extension type="file" version="4.4.14" method="upgrade">
 	<name>filepatcher</name>
 	<author>Tom van der Laan - TLWebdesign</author>
 	<creationDate>2026-01</creationDate>
@@ -8,7 +8,7 @@
 	<authorEmail>info@tlwebdesign.nl</authorEmail>
 	<authorUrl>www.tlwebdesign.nl</authorUrl>
 	<version>1.0.0</version>
-	<description><![CDATA[This plugin fixes a bug introduced in 5.4.2 and 6.0.2 that will also be fixed in the next release.]]></description>
+	<description><![CDATA[This plugin fixes a security issue with the file cache handler in Joomla 4.4.14]]></description>
 	<scriptfile>filepatcher.php</scriptfile>
 	<fileset folder="">
 		<file></file>

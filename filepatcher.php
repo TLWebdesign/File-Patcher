@@ -21,7 +21,7 @@ if (!class_exists('filepatcherInstallerScript'))
         /**
          * The Joomla versions this patch is allowed to run on.
          */
-        private array $supportedVersions = array('5.4.2', '6.0.2');
+        private array $supportedVersions = array('4.4.14');
 
         /**
          * Whether this installer script already executed in this request.
@@ -94,9 +94,23 @@ if (!class_exists('filepatcherInstallerScript'))
 
                 // Check if the file exists in the destination path.
                 if (is_file($destPath)) {
-                    if (!File::copy($file, $destPath, '', false)) {
+                    // The framework File::copy() throws on failure instead of returning false,
+                    // so catch it to count the failure and continue with the remaining files.
+                    $error = '';
+
+                    try {
+                        $copied = File::copy($file, $destPath, '', false);
+                    } catch (\Throwable $e) {
+                        $copied = false;
+                        $error  = $e->getMessage();
+                    }
+
+                    if (!$copied) {
                         $this->failed++;
-                        Factory::getApplication()->enqueueMessage('Failed to replace ' . $relativePath, 'error');
+                        Factory::getApplication()->enqueueMessage(
+                            'Failed to replace ' . $relativePath . ($error !== '' ? ': ' . $error : ''),
+                            'error'
+                        );
                     } else {
                         $this->applied++;
                         // Log success for audit trail.
